@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html prefix="
+og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+" lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto 34: Si P se cumple infinitamente, hay una extracción donde siempre se cumple | Calculemus</title>
+<link href="../../../../assets/css/rst.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/code.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/theme.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/custom.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather&amp;family=Open+Sans&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="../../../../assets/css/extras.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="alternate" type="application/rss+xml" title="RSS (es)" hreflang="es" href="../../../../rss.xml">
+<link rel="alternate" type="application/rss+xml" title="RSS (en)" hreflang="en" href="../../../../en/rss.xml">
+<link rel="canonical" href="https://jaalonso.github.io/calculemus/posts/2026/11/30-extraccion_de_frecuentes/">
+<link rel="icon" href="../../../../favicon.png" sizes="48x48">
+<!--[if lt IE 9]><script src="../../../../assets/js/html5.js"></script><![endif]--><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jaalonso.github.io/calculemus/images/reto34.png">
+<meta name="twitter:title" content="Reto 34: Si P se cumple infinitamente, hay una extracción donde siempre se cumple | Calculemus">
+<meta name="author" content="José A. Alonso">
+<meta property="og:site_name" content="Calculemus">
+<meta property="og:title" content="Reto 34: Si P se cumple infinitamente, hay una extracción donde siempr">
+<meta property="og:url" content="https://jaalonso.github.io/calculemus/posts/2026/11/30-extraccion_de_frecuentes/">
+<meta property="og:description" content="Sea \(P\) una propiedad de los números naturales que se cumple para números arbitrariamente grandes; es decir,
+\[ \forall N, \exists n &gt; N, P(n) \]
+Demostrar que existe una función de extracción (es d">
+<meta property="og:image" content="https://jaalonso.github.io/calculemus/images/reto34.png">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-30T06:00:00+01:00">
+<meta property="article:tag" content="Análisis">
+<meta property="article:tag" content="Lean4">
+<meta property="article:tag" content="RetoLean4">
+<meta property="article:tag" content="Sucesiones">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Jose_A_Alonso">
+<meta name="twitter:creator" content="@Jose_A_Alonso">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Ir al contenido principal</a>
+    <div id="container">
+            <header id="header"><h1 id="brand"><a href="../../../../" title="Calculemus" rel="home">
+
+        <span id="blog-title">Calculemus</span>
+    </a></h1>
+    <div>Retos semanales de demostración en Lean 4.</div>
+
+                <div id="toptranslations">
+            <h2>Idiomas:</h2>
+                        <li class="nav-item"><a href="../../../../en/" rel="alternate" hreflang="en" class="nav-link">English</a></li>
+
+        </div>
+
+            <nav id="menu"><ul>
+<li><a href="../../../../archive.html">Archivo</a></li>
+                <li><a href="../../../../categories/">Categorías</a></li>
+                <li><a href="../../../../tags/">Etiquetas</a></li>
+                <li><a href="../../../../about/">Acerca de</a></li>
+                <li><a href="../../../../rss.xml">RSS</a></li>
+                <li><a href="https://jaalonso.github.io/">José A. Alonso</a></li>
+
+    
+    
+    
+    </ul></nav></header><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Reto 34: Si P se cumple infinitamente, hay una extracción donde siempre se cumple</a></h1>
+
+        <div class="metadata">
+            <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
+                    José A. Alonso
+            </span></p>
+            <p class="dateline">
+            <a href="." rel="bookmark">
+            <time class="published dt-published" datetime="2026-11-30T06:00:00+01:00" itemprop="datePublished" title="30-11-2026">30-11-2026</time></a>
+            </p>
+                <p class="commentline">
+        </p>
+</div>
+        
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <p>Sea \(P\) una propiedad de los números naturales que se cumple para números arbitrariamente grandes; es decir,
+\[ \forall N, \exists n &gt; N, P(n) \]</p>
+<p>Demostrar que existe una función de extracción (es decir, una función \(\varphi : \mathbb{N} \to \mathbb{N}\) estrictamente creciente) a lo largo de la cual \(P\) siempre se cumple; es decir,
+\[ \forall n, P(\varphi(n)) \]</p>
+<p>Para ello, completar la siguiente teoría en Lean 4:</p>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Basic.Real.Basic</span>
+
+<span class="kn">open</span><span class="w"> </span><span class="n">Function</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">StrictMono</span><span class="w"> </span><span class="n">φ</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+
+<span class="kd">example</span>
+<span class="w">  </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
+</pre></div>
+
+<hr>
+<!-- TEASER_END --><p>Te recomiendo que intentes resolver el reto por tu cuenta en <a href="https://live.lean-lang.org/#url=https://github.com/jaalonso/Retos/blob/main/Lean4Web/Enunciado/Reto_34.lean">Lean 4 Web</a> antes de consultar las soluciones. Una vez lo hayas intentado, despliega el apartado «Soluciones propuestas» para comparar tu enfoque con el de las demostraciones que encontrarás allí.</p>
+<p>¿Has encontrado una demostración distinta? ¡Compártela en los comentarios, dentro de un bloque de código de Lean (usando <code>```lean ... ```</code>), para enriquecer el reto!</p>
+<details><summary><h2 style="display: inline;">Soluciones propuestas</h2></summary><h3>1. Demostración en lenguaje natural</h3>
+<p>Por hipótesis, para cada \(N\) existe un \(n &gt; N\) que cumple \(P\). Eligiendo uno de esos \(n\) para cada \(N\), obtenemos una función \[ \tau : \mathbb{N} \to \mathbb{N} \]
+con dos propiedades:
+\[ \forall n, \tau(n) &gt; n \tag{1} \]
+\[ \forall n, P(\tau(n))  \tag{2} \]</p>
+<p>Definimos
+\[ \varphi(n) = \tau^n(\tau(0)), \]
+donde \(\tau^n\) denota la composición de \(\tau\) consigo misma \(n\) veces; es decir,
+\[
+\begin{array}{ll}
+   \varphi(0) &amp;= \tau(0),       \\
+   \varphi(1) &amp;= \tau(\tau(0)),    \\
+   \varphi(2) &amp;= \tau(\tau(\tau(0))), \\
+\end{array}
+\]
+y así sucesivamente. (Se parte de \(\tau(0)\) y no de \(0\) porque \(P(0)\) podría no cumplirse.)</p>
+<p>Veamos que \(\varphi\) cumple lo pedido.</p>
+<p>(a) \(\varphi\) es una función de extracción, por el lema del <a href="27-orbitas-extracciones">Reto 33</a> (aplicado a \(\tau\), con valor inicial \(\tau(0)\)) y (1).</p>
+<p>(b) \(P(\varphi(n))\) se cumple para todo \(n\). Sea \(n\) un natural cualquiera. Entonces,
+\[ \varphi(n) = \tau(\tau^n(0)) \tag{3} \]
+ya que
+\[
+\begin{array}{ll}
+   \varphi(n) &amp;= \tau^n(\tau(0))  \\
+        &amp;= \tau^{n+1}(0)   \\
+        &amp;= \tau(\tau^n(0))  \\
+\end{array}
+\]
+Por (2), se tiene
+\[ P(\tau(\tau^n(0))) \tag{4} \]
+Luego, por (4) y (3), se tiene
+\[ P(\varphi(n)). \]</p>
+<h3>2. Demostraciones en Lean 4</h3>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Basic.Real.Basic</span>
+
+<span class="kn">open</span><span class="w"> </span><span class="n">Function</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+
+<span class="c1">-- Resultados de retos anteriores</span>
+<span class="c1">-- ==============================</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">StrictMono</span><span class="w"> </span><span class="n">φ</span>
+
+<span class="kd">lemma</span><span class="w"> </span><span class="n">isExtraction_of_Iterate</span><span class="w"> </span><span class="c1">-- Reto 33</span>
+<span class="w">  </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">hφ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="w">  </span><span class="o">(</span><span class="n">n₀</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">↦</span><span class="w"> </span><span class="n">φ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="n">n₀</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">strictMono_nat_of_lt_succ</span>
+<span class="w">  </span><span class="c1">-- ⊢ ∀ (n : ℕ), φ^[n] n₀ &lt; φ^[n + 1] n₀</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">n</span>
+<span class="w">  </span><span class="c1">-- n : ℕ</span>
+<span class="w">  </span><span class="c1">-- ⊢ φ^[n] n₀ &lt; φ^[n + 1] n₀</span>
+<span class="w">  </span><span class="n">simpa</span><span class="w"> </span><span class="o">[</span><span class="n">Function.iterate_succ_apply'</span><span class="o">]</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">hφ</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="n">n₀</span><span class="o">)</span>
+
+<span class="c1">-- 1ª demostración</span>
+<span class="c1">-- ===============</span>
+
+<span class="kd">example</span>
+<span class="w">  </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">choose</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">hτBnd</span><span class="w"> </span><span class="n">hτP</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="c1">-- τ : ℕ → ℕ</span>
+<span class="w">  </span><span class="c1">-- hτBnd : ∀ (N : ℕ), τ N &gt; N</span>
+<span class="w">  </span><span class="c1">-- hτP : ∀ (N : ℕ), P (τ N)</span>
+<span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">↦</span><span class="w"> </span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+<span class="w">  </span><span class="n">use</span><span class="w"> </span><span class="n">φ</span>
+<span class="w">  </span><span class="c1">-- ⊢ IsExtraction φ ∧ ∀ (n : ℕ), P (φ n)</span>
+<span class="w">  </span><span class="n">constructor</span>
+<span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="c1">-- ⊢ IsExtraction φ</span>
+<span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">isExtraction_of_Iterate</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">hτBnd</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+<span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="c1">-- ⊢ ∀ (n : ℕ), P (φ n)</span>
+<span class="w">    </span><span class="n">intro</span><span class="w"> </span><span class="n">n</span>
+<span class="w">    </span><span class="c1">-- n : ℕ</span>
+<span class="w">    </span><span class="c1">-- ⊢ P (φ n)</span>
+<span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="n">h1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<span class="w">      </span><span class="k">calc</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="n">n</span>
+<span class="w">           </span><span class="bp">=</span><span class="w"> </span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">         </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">iterate_succ_apply</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
+<span class="w">         </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">iterate_succ_apply'</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h1</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ P (τ (τ^[n] 0))</span>
+<span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">hτP</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+
+<span class="c1">-- 2ª demostración</span>
+<span class="c1">-- ===============</span>
+
+<span class="kd">theorem</span><span class="w"> </span><span class="n">exists_extraction_of_frequently</span>
+<span class="w">  </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">choose</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">hτBnd</span><span class="w"> </span><span class="n">hτP</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="c1">-- τ : ℕ → ℕ</span>
+<span class="w">  </span><span class="c1">-- hτBnd : ∀ (N : ℕ), τ N &gt; N</span>
+<span class="w">  </span><span class="c1">-- hτP : ∀ (N : ℕ), P (τ N)</span>
+<span class="w">  </span><span class="n">refine</span><span class="w"> </span><span class="o">⟨</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">↦</span><span class="w"> </span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="w"> </span><span class="mi">0</span><span class="o">),</span><span class="w"> </span><span class="n">isExtraction_of_Iterate</span><span class="w"> </span><span class="n">τ</span><span class="w"> </span><span class="n">hτBnd</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="w"> </span><span class="mi">0</span><span class="o">),</span><span class="w"> </span><span class="bp">?</span><span class="n">_</span><span class="o">⟩</span>
+<span class="w">  </span><span class="c1">-- ⊢ ∀ (n : ℕ), P ((fun n =&gt; τ^[n] (τ 0)) n)</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">n</span>
+<span class="w">  </span><span class="c1">-- n : ℕ</span>
+<span class="w">  </span><span class="c1">-- ⊢ P ((fun n =&gt; τ^[n] (τ 0)) n)</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+<span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Function.iterate_succ_apply'</span><span class="o">]</span>
+<span class="w">  </span><span class="c1">-- ⊢ P (τ (τ^[n] 0))</span>
+<span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hτP</span><span class="w"> </span><span class="o">(</span><span class="n">τ</span><span class="bp">^</span><span class="o">[</span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+</pre></div>
+
+<p>Es posible consultar, modificar y ejecutar el código de estas demostraciones de forma interactiva en <a href="https://live.lean-lang.org/#url=https://github.com/jaalonso/Retos/blob/main/Lean4Web/Reto_34.lean">Lean 4 Web</a>.</p>
+</details>
+</div>
+    <aside class="postpromonav"><nav><ul itemprop="keywords" class="tags">
+<li><a class="tag p-category" href="../../../../tags/analisis/" rel="tag">Análisis</a></li>
+            <li><a class="tag p-category" href="../../../../tags/lean4/" rel="tag">Lean4</a></li>
+            <li><a class="tag p-category" href="../../../../tags/retolean4/" rel="tag">RetoLean4</a></li>
+            <li><a class="tag p-category" href="../../../../tags/sucesiones/" rel="tag">Sucesiones</a></li>
+        </ul></nav></aside><section class="comments hidden-print"><h2>Comentarios</h2>
+        <script src="https://giscus.app/client.js" data-repo="jaalonso/jaalonso.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnk0MTY5MDMwMg==" data-category="Comentarios" data-category-id="DIC_kwDOAnwkvs4DJKAw" data-mapping="pathname" data-strict="0" data-reactions-enabled="0" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="es" data-loading="lazy" crossorigin="anonymous" async>
+</script></section><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML" integrity="sha384-3lJUsx1TJHt7BA4udB5KPnDrlkO8T6J6v/op7ui0BbCjvZ9WqV4Xm6DTP6kQ/iBH" crossorigin="anonymous"></script><script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+    tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+    },
+    displayAlign: 'center', // Change this to 'left' if you want left-aligned equations.
+    "HTML-CSS": {
+        styles: {'.MathJax_Display': {"margin": 0}}
+    }
+});
+</script></article></main><footer id="footer"><p>Por <a href="https://jaalonso.github.io/">José A. Alonso</a>, creado con <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br> Esta obra está bajo una licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional</a> <br><a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<img alt="Creative Commons License BY-NC-SA" style="border-width:0; margin-bottom:12px;" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"></a></p>
+            
+        </footer>
+</div>
+        
+
+    
+    
+</body>
+</html>
