@@ -61,7 +61,65 @@ og: http://ogp.me/ns# article: http://ogp.me/ns/article#
             
         </div>
     </header><div class="postindex">
-            <article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="../../posts/2026/12/28-bolzano_weierstrass/" class="u-url">Reto 43: Toda sucesión acotada tiene una subsucesión de Cauchy</a></h1>
+            <article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="../../posts/2027/01/04-definiciones_equivalentes_del_factorial/" class="u-url">Reto 46: El factorial con acumulador es equivalente al recursivo</a></h1>
+                <div class="metadata">
+                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
+                        José A. Alonso
+                    </span></p>
+            <p class="dateline">
+            <a href="../../posts/2027/01/04-definiciones_equivalentes_del_factorial/" rel="bookmark">
+            <time class="published dt-published" datetime="2027-01-04T06:00:00+01:00" itemprop="datePublished" title="04-01-2027">04-01-2027</time></a>
+            </p>
+                        <p class="commentline">
+		    </p>
+<p><span class="text-dark">Retos en Lean 4/Teoría de números/Inducción</span></p>
+                </div>
+            </header><div class="p-summary entry-summary">
+                    <div>
+<p>La definición recursiva del factorial en Lean 4 es</p>
+<div class="code"><pre class="code literal-block"><span class="kd">def</span><span class="w"> </span><span class="n">factR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">factR</span><span class="w"> </span><span class="n">n</span>
+</pre></div>
+
+<p>La definición recursiva puede transformarse en una iterativa mediante un acumulador como sigue</p>
+<div class="code"><pre class="code literal-block"><span class="kd">def</span><span class="w"> </span><span class="n">factI'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">factI'</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">((</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">factI</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">factI'</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">1</span>
+</pre></div>
+
+<p>Demostrar que ambas definiciones son equivalentes; es decir, que para todo \(n ∈ ℕ\),</p>
+<div class="code"><pre class="code literal-block">factI n = factR n
+</pre></div>
+
+<p>Para ello, completar la siguiente teoría en Lean 4:</p>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">factR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">factR</span><span class="w"> </span><span class="n">n</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">factI'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">factI'</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">((</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">factI</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">factI'</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="kd">example</span>
+<span class="w">  </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span>
+<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">factI</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">factR</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
+</pre></div>
+
+<hr>
+<p class="more"><a href="../../posts/2027/01/04-definiciones_equivalentes_del_factorial/">Leer más…</a></p>
+</div>
+                </div>
+            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="../../posts/2026/12/28-bolzano_weierstrass/" class="u-url">Reto 43: Toda sucesión acotada tiene una subsucesión de Cauchy</a></h1>
                 <div class="metadata">
                     <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
                         José A. Alonso
@@ -441,45 +499,6 @@ donde \(\sigma^{k}\) denota la \(k\)--ésima iterada de \(\sigma\).</p>
 
 <hr>
 <p class="more"><a href="../../posts/2026/12/04-huecos_no_cauchy/">Leer más…</a></p>
-</div>
-                </div>
-            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="../../posts/2026/11/30-extraccion_de_frecuentes/" class="u-url">Reto 34: Si P se cumple infinitamente, hay una extracción donde siempre se cumple</a></h1>
-                <div class="metadata">
-                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
-                        José A. Alonso
-                    </span></p>
-            <p class="dateline">
-            <a href="../../posts/2026/11/30-extraccion_de_frecuentes/" rel="bookmark">
-            <time class="published dt-published" datetime="2026-11-30T06:00:00+01:00" itemprop="datePublished" title="30-11-2026">30-11-2026</time></a>
-            </p>
-                        <p class="commentline">
-		    </p>
-<p><span class="text-dark">Retos en Lean 4/Análisis</span></p>
-                </div>
-            </header><div class="p-summary entry-summary">
-                    <div>
-<p>Sea \(P\) una propiedad de los números naturales que se cumple para números arbitrariamente grandes; es decir,
-\[ \forall N, \exists n &gt; N, P(n) \]</p>
-<p>Demostrar que existe una función de extracción (es decir, una función \(\varphi : \mathbb{N} \to \mathbb{N}\) estrictamente creciente) a lo largo de la cual \(P\) siempre se cumple; es decir,
-\[ \forall n, P(\varphi(n)) \]</p>
-<p>Para ello, completar la siguiente teoría en Lean 4:</p>
-<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Basic.Real.Basic</span>
-
-<span class="kn">open</span><span class="w"> </span><span class="n">Function</span>
-
-<span class="kd">def</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">  </span><span class="n">StrictMono</span><span class="w"> </span><span class="n">φ</span>
-
-<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
-
-<span class="kd">example</span>
-<span class="w">  </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
-<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">IsExtraction</span><span class="w"> </span><span class="n">φ</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">φ</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
-</pre></div>
-
-<hr>
-<p class="more"><a href="../../posts/2026/11/30-extraccion_de_frecuentes/">Leer más…</a></p>
 </div>
                 </div>
             </article>
