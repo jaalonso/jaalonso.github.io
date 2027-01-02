@@ -285,6 +285,101 @@ es
 <p class="more"><a href="posts/2024/09/05-suma_de_los_primeros_n_numeros_naturales/">Leer más…</a></p>
 </div>
                 </div>
+            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/08/28-flatten_of_mirror/" class="u-url">Pruebas de "flatten (mirror a) = reverse (flatten a)"</a></h1>
+                <div class="metadata">
+                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
+                        José A. Alonso
+                    </span></p>
+            <p class="dateline">
+            <a href="posts/2024/08/28-flatten_of_mirror/" rel="bookmark">
+            <time class="published dt-published" datetime="2024-08-28T06:00:00+02:00" itemprop="datePublished" title="28-08-2024">28-08-2024</time></a>
+            </p>
+                        <p class="commentline">
+		    </p>
+<p><span class="text-dark">Estructuras discretas/Árboles binarios</span></p>
+                </div>
+            </header><div class="p-summary entry-summary">
+                    <div>
+<p>El árbol correspondiente a</p>
+<div class="code"><pre class="code literal-block">    3
+   / \
+  2   4
+ / \
+1   5
+</pre></div>
+
+<p>se puede representar por el término</p>
+<div class="code"><pre class="code literal-block">Node 3 (Node 2 (Leaf 1) (Leaf 5)) (Leaf 4)
+</pre></div>
+
+<p>usando el tipo de datos definido por</p>
+<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="kd">inductive</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+</pre></div>
+
+<p>La imagen especular del árbol anterior es</p>
+<div class="code"><pre class="code literal-block">  3
+ / \
+4   2
+   / \
+  5   1
+</pre></div>
+
+<p>y la lista obtenida al aplanarla (recorriéndola en orden infijo) es</p>
+<div class="code"><pre class="code literal-block">[4, 3, 5, 2, 1]
+</pre></div>
+
+<p>La definición de la función que calcula la imagen especular es</p>
+<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="kd">def</span><span class="w"> </span><span class="n">mirror</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span><span class="w">     </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">r</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">l</span><span class="o">)</span>
+</pre></div>
+
+<p>y la que aplana el árbol es</p>
+<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="kd">def</span><span class="w"> </span><span class="n">flatten</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span><span class="w">     </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span>
+<span class="w">     </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">l</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">r</span><span class="o">)</span>
+</pre></div>
+
+<p>Demostrar que</p>
+<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="n">flatten</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">a</span><span class="o">)</span>
+</pre></div>
+
+<p>Para ello, completar la siguiente teoría de Lean4:</p>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic</span>
+
+<span class="kn">open</span><span class="w"> </span><span class="n">List</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span>
+
+<span class="kd">set_option</span><span class="w"> </span><span class="n">pp.fieldNotation</span><span class="w"> </span><span class="n">false</span>
+
+<span class="kd">inductive</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+
+<span class="kn">namespace</span><span class="w"> </span><span class="n">Tree'</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">mirror</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span><span class="w">     </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">r</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">l</span><span class="o">)</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">flatten</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tree'</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Leaf</span><span class="w"> </span><span class="n">x</span><span class="w">     </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">l</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">r</span><span class="o">)</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">flatten</span><span class="w"> </span><span class="o">(</span><span class="n">mirror</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">(</span><span class="n">flatten</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
+</pre></div>
+
+<p class="more"><a href="posts/2024/08/28-flatten_of_mirror/">Leer más…</a></p>
+</div>
+                </div>
             </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/08/26-proofs_that_the_mirror_function_of_binary_trees_is_involutive/" class="u-url">Pruebas de que la función mirror de los árboles binarios es involutiva</a></h1>
                 <div class="metadata">
                     <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
@@ -564,178 +659,6 @@ es
 </pre></div>
 
 <p class="more"><a href="posts/2024/08/07-proofs_of_the_equality_lengthxs%2B%2Bys_eq_lengthxs%2Blengthys/">Leer más…</a></p>
-</div>
-                </div>
-            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/07/31-asociatividad_de_la_concatenacion_de_listas/" class="u-url">Asociatividad de la concatenación de listas</a></h1>
-                <div class="metadata">
-                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
-                        José A. Alonso
-                    </span></p>
-            <p class="dateline">
-            <a href="posts/2024/07/31-asociatividad_de_la_concatenacion_de_listas/" rel="bookmark">
-            <time class="published dt-published" datetime="2024-07-31T06:00:00+02:00" itemprop="datePublished" title="31-07-2024">31-07-2024</time></a>
-            </p>
-                        <p class="commentline">
-		    </p>
-<p><span class="text-dark">Estructuras discretas/Listas</span></p>
-                </div>
-            </header><div class="p-summary entry-summary">
-                    <div>
-<p>En Lean4 la operación de concatenación de listas se representa por (++) y está caracterizada por los siguientes lemas</p>
-<div class="code"><pre class="code literal-block">nil_append  : [] ++ ys = ys
-cons_append : (x :: xs) ++ y = x :: (xs ++ ys)
-</pre></div>
-
-<p>Demostrar que la concatenación es asociativa; es decir,</p>
-<div class="code"><pre class="code literal-block">xs ++ (ys ++ zs) = (xs ++ ys) ++ zs
-</pre></div>
-
-<p>Para ello, completar la siguiente teoría de Lean4:</p>
-<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.List.Basic</span>
-<span class="kn">open</span><span class="w"> </span><span class="n">List</span>
-
-<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span>
-<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
-
-<span class="c1">-- 1ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">                </span><span class="o">:=</span><span class="w"> </span><span class="n">nil_append</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">        </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="bp">.</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">nil_append</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">cons_append</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">((</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="bp">.</span><span class="o">)</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">cons_append</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
-
-<span class="c1">-- 2ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">                </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">        </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">((</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">HI</span><span class="o">]</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="bp">←</span><span class="w"> </span><span class="n">cons_append</span><span class="o">]</span>
-
-<span class="c1">-- 3ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">                </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">rfl</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">        </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">rfl</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">((</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">HI</span><span class="o">]</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-
-<span class="c1">-- 4ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">                </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">        </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="k">calc</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">((</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="bp">.</span><span class="o">)</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-
-<span class="c1">-- 5ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="n">simp</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="o">(</span><span class="n">append_assoc</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
-
-<span class="c1">-- 6ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction'</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="c1">-- ⊢ [] ++ (ys ++ zs) = ([] ++ ys) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">    </span><span class="c1">-- ⊢ ys ++ zs = ([] ++ ys) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">  </span><span class="bp">.</span><span class="w"> </span><span class="c1">-- a : α</span>
-<span class="w">    </span><span class="c1">-- as : List α</span>
-<span class="w">    </span><span class="c1">-- HI : as ++ (ys ++ zs) = as ++ ys ++ zs</span>
-<span class="w">    </span><span class="c1">-- ⊢ (a :: as) ++ (ys ++ zs) = ((a :: as) ++ ys) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">    </span><span class="c1">-- ⊢ a :: (as ++ (ys ++ zs)) = ((a :: as) ++ ys) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">HI</span><span class="o">]</span>
-<span class="w">    </span><span class="c1">-- ⊢ a :: ((as ++ ys) ++ zs) = ((a :: as) ++ ys) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">    </span><span class="c1">-- ⊢ a :: ((as ++ ys) ++ zs) = (a :: (as ++ ys)) ++ zs</span>
-<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-
-<span class="c1">-- 7ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">lemma</span><span class="w"> </span><span class="n">conc_asoc_1</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span>
-<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span>
-<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">calc</span>
-<span class="w">    </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">        </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">         </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">      </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
-<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">HI</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">calc</span>
-<span class="w">    </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span>
-<span class="w">        </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">      </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">((</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">HI</span><span class="o">]</span>
-<span class="w">      </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="o">(</span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">cons_append</span><span class="o">]</span>
-<span class="w">      </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="bp">.</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">cons_append</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
-
-<span class="c1">-- 8ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w">  </span><span class="o">:=</span>
-<span class="o">(</span><span class="n">append_assoc</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
-
-<span class="c1">-- 9ª demostración</span>
-<span class="c1">-- ===============</span>
-
-<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
-<span class="w">  </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">ys</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">zs</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-
-<span class="c1">-- Lemas usados</span>
-<span class="c1">-- ============</span>
-
-<span class="c1">-- variable (x : α)</span>
-<span class="c1">-- #check (append_assoc xs ys zs : (xs ++ ys) ++ zs = xs ++ (ys ++ zs))</span>
-<span class="c1">-- #check (cons_append x xs ys : (x :: xs) ++ ys = x :: (xs ++ ys))</span>
-<span class="c1">-- #check (cons_inj x : x :: xs = x :: ys ↔ xs = ys)</span>
-<span class="c1">-- #check (nil_append xs : [] ++ xs = xs)</span>
-</pre></div>
-
-<p class="more"><a href="posts/2024/07/31-asociatividad_de_la_concatenacion_de_listas/">Leer más…</a></p>
 </div>
                 </div>
             </article>
