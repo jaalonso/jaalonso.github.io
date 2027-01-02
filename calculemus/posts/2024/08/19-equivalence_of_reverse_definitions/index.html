@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html prefix="
+og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+" lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalencia de las definiciones de reverse | Calculemus</title>
+<link href="../../../../assets/css/rst.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/code.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/theme.css" rel="stylesheet" type="text/css">
+<link href="../../../../assets/css/custom.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather&amp;family=Open+Sans&amp;family=Source+Code+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="../../../../assets/css/extras.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="alternate" type="application/rss+xml" title="RSS (es)" hreflang="es" href="../../../../rss.xml">
+<link rel="alternate" type="application/rss+xml" title="RSS (en)" hreflang="en" href="../../../../en/rss.xml">
+<link rel="canonical" href="https://jaalonso.github.io/calculemus/posts/2024/08/19-equivalence_of_reverse_definitions/">
+<link rel="icon" href="../../../../favicon.png" sizes="48x48">
+<!--[if lt IE 9]><script src="../../../../assets/js/html5.js"></script><![endif]--><meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaalonso.github.io/calculemus/images/calculemus.jpg">
+<meta name="twitter:title" content="Equivalencia de las definiciones de reverse | Calculemus">
+<meta name="author" content="José A. Alonso">
+<link rel="prev" href="../14-proofs_of_take_n_xs_%2B%2B_drop_n_xs_eq_xs/" title="Pruebas de take n xs ++ drop n xs = xs" type="text/html">
+<link rel="next" href="../../09/05-suma_de_los_primeros_n_numeros_naturales/" title='Pruebas de "0+1+2+3+···+n=n(n + 1)/2"' type="text/html">
+<meta property="og:site_name" content="Calculemus">
+<meta property="og:title" content="Equivalencia de las definiciones de reverse">
+<meta property="og:url" content="https://jaalonso.github.io/calculemus/posts/2024/08/19-equivalence_of_reverse_definitions/">
+<meta property="og:description" content="En Lean4, la función
+    reverse : List α → List α
+
+
+está definida de modo que (reverse xs) es la lista obtenida al invertir el orden de los elementos de xs, de modo que el primer elemento pasa a ser ">
+<meta property="og:image" content="https://jaalonso.github.io/calculemus/images/calculemus.jpg">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2024-08-19T06:00:00+02:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Jose_A_Alonso">
+<meta name="twitter:creator" content="@Jose_A_Alonso">
+<link rel="alternate" hreflang="en" href="../../../../en/posts/2024/08/19-equivalence_of_reverse_definitions/">
+</head>
+<body>
+    <a href="#content" class="sr-only sr-only-focusable">Ir al contenido principal</a>
+    <div id="container">
+            <header id="header"><h1 id="brand"><a href="../../../../" title="Calculemus" rel="home">
+
+        <span id="blog-title">Calculemus</span>
+    </a></h1>
+    <div>Retos semanales de demostración en Lean 4.</div>
+
+                <div id="toptranslations">
+            <h2>Idiomas:</h2>
+                        <li class="nav-item"><a href="../../../../en/" rel="alternate" hreflang="en" class="nav-link">English</a></li>
+
+        </div>
+
+            <nav id="menu"><ul>
+<li><a href="../../../../archive.html">Archivo</a></li>
+                <li><a href="../../../../indice-tematico">Índice</a></li>
+                <li><a href="../../../../categories/">Categorías</a></li>
+                <li><a href="../../../../tags/">Etiquetas</a></li>
+                <li><a href="../../../../about/">Acerca de</a></li>
+                <li><a href="../../../../rss.xml">RSS</a></li>
+                <li><a href="https://jaalonso.github.io/">José A. Alonso</a></li>
+
+    
+    
+    
+    </ul></nav></header><main id="content"><article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Equivalencia de las definiciones de reverse</a></h1>
+
+        <div class="metadata">
+            <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
+                    José A. Alonso
+            </span></p>
+            <p class="dateline">
+            <a href="." rel="bookmark">
+            <time class="published dt-published" datetime="2024-08-19T06:00:00+02:00" itemprop="datePublished" title="19-08-2024">19-08-2024</time></a>
+            </p>
+                <p class="commentline">
+        </p>
+</div>
+                <div class="metadata posttranslations translations">
+            <h3 class="posttranslations-intro">También disponible en:</h3>
+                <p><a href="../../../../en/posts/2024/08/19-equivalence_of_reverse_definitions/" rel="alternate" hreflang="en">English</a></p>
+        </div>
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+    <p>En Lean4, la función</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverse</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+</pre></div>
+
+<p>está definida de modo que (reverse xs) es la lista obtenida al invertir el orden de los elementos de xs, de modo que el primer elemento pasa a ser el último, el segundo pasa a ser el penúltimo, y así sucesivamente, lo que da como resultado una nueva lista con los mismos elementos pero en orden inverso. Por ejemplo,</p>
+<div class="code"><pre class="code literal-block">reverse  [3,2,5,1] = [1,5,2,3]
+</pre></div>
+
+<p>Su definición es</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">[],</span><span class="w">    </span><span class="n">ys</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="n">x</span><span class="o">::</span><span class="n">xs</span><span class="o">,</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">ys</span><span class="o">)</span>
+
+<span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">      </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">[]</span>
+</pre></div>
+
+<p>Los siguientes lemas caracterizan su comportamiento:</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverseAux_nil</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">    </span><span class="n">reverseAux_cons</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">ys</span><span class="o">)</span>
+</pre></div>
+
+<p>Una definición alternativa es</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">[]</span><span class="w">        </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">[]</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span>
+</pre></div>
+
+<p>Demostrar que las dos definiciones son equivalentes; es decir,</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span>
+</pre></div>
+
+<p>Para ello, completar la siguiente teoría de Lean4:</p>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.List.Basic</span>
+<span class="kn">open</span><span class="w"> </span><span class="n">List</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span>
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
+</pre></div>
+
+<!-- TEASER_END -->
+
+<h2>1. Demostración en lenguaje natural</h2>
+<p>Se deduce del siguiente lema auxiliar:</p>
+<div class="code"><pre class="code literal-block">(∀ xs, ys)[reverseAux xs ys = (reverse2 xs) ++ ys]
+</pre></div>
+
+<p>En efecto,</p>
+<div class="code"><pre class="code literal-block">reverse xs = reverseAux xs []
+           = reverse2 xs ++ []    [por el lema auxiliar]
+           = reverse2 xs
+</pre></div>
+
+<p>El lema auxiliar se demuestra por inducción en xs.</p>
+<p>Caso base: Supongamos que xs = []. Entonces,</p>
+<div class="code"><pre class="code literal-block">reverseAux xs ys = reverseAux [] ys
+                 = ys
+                 = [] ++ ys
+                 = reverse2 [] ++ ys
+                 = reverse2 xs ++ ys
+</pre></div>
+
+<p>Paso de inducción: Supongamos que xs = a::as y la hipótesis de inducción (HI):</p>
+<div class="code"><pre class="code literal-block">(∀ ys)[reverseAux as ys = reverse2 as ++ ys]
+</pre></div>
+
+<p>Entonces,</p>
+<div class="code"><pre class="code literal-block"><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="p">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="p">)</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="p">)</span><span class="w">   </span><span class="p">[</span><span class="n">por</span><span class="w"> </span><span class="n">HI</span><span class="p">]</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="p">([</span><span class="n">a</span><span class="p">]</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">ys</span><span class="p">)</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="p">[</span><span class="n">a</span><span class="p">])</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="p">)</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">                 </span><span class="o">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="n">ys</span>
+</pre></div>
+
+<h2>2. Demostraciones con Lean4</h2>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.List.Basic</span>
+
+<span class="kd">set_option</span><span class="w"> </span><span class="n">pp.fieldNotation</span><span class="w"> </span><span class="n">false</span>
+
+<span class="kn">open</span><span class="w"> </span><span class="n">List</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span>
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+
+<span class="c1">-- Definición y reglas de simplificación para reverse2</span>
+<span class="c1">-- ===================================================</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="o">[]</span><span class="w">        </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">[]</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span>
+
+<span class="kd">@[</span><span class="n">simp</span><span class="kd">]</span>
+<span class="kd">lemma</span><span class="w"> </span><span class="n">reverse2_nil</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverse2</span><span class="w"> </span><span class="o">([]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">rfl</span>
+
+<span class="kd">@[</span><span class="n">simp</span><span class="kd">]</span>
+<span class="kd">lemma</span><span class="w"> </span><span class="n">reverse2_cons</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">rfl</span>
+
+<span class="c1">-- Lema auxiliar: reverseAux xs ys = (reverse2 xs) ++ ys</span>
+<span class="c1">-- =====================================================</span>
+
+<span class="c1">-- 1ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w">                         </span><span class="o">:=</span><span class="w"> </span><span class="n">reverseAux_nil</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">                   </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">nil_append</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">          </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="bp">.</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="n">reverse2_nil.symm</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="n">reverseAux_cons</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">([</span><span class="n">a</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="bp">.</span><span class="o">)</span><span class="w"> </span><span class="n">singleton_append</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">a</span><span class="o">])</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">append_assoc</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="o">[</span><span class="n">a</span><span class="o">]</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="n">congrArg</span><span class="w"> </span><span class="o">(</span><span class="bp">.</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2_cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="bp">.</span><span class="n">symm</span>
+
+<span class="c1">-- 2ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w">                         </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverseAux_nil</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">                   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">          </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverse2_nil</span><span class="o">]</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverseAux_cons</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">([</span><span class="n">a</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">singleton_append</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">a</span><span class="o">])</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">append_assoc</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverse2_cons</span><span class="o">]</span>
+
+<span class="c1">-- 3ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">     </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w">                </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">          </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">([</span><span class="n">a</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">a</span><span class="o">])</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">append_assoc</span><span class="o">]</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+
+<span class="c1">-- 4ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span><span class="w">                         </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">                   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">          </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">([</span><span class="n">a</span><span class="o">]</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">a</span><span class="o">])</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+
+<span class="c1">-- 5ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="n">simp</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="k">calc</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">         </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))</span>
+<span class="w">       </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">as</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w">   </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+
+<span class="c1">-- 6ª demostración del lema auxiliar</span>
+<span class="c1">-- =================================</span>
+
+<span class="kd">lemma</span><span class="w"> </span><span class="n">reverse2_equiv</span><span class="w"> </span><span class="o">:</span>
+<span class="w">  </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span>
+<span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">generalizing</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="k">with</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">nil</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux [] ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverseAux_nil</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ ys = reverse2 [] ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverse2_nil</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ ys = [] ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">nil_append</span><span class="o">]</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="bp">=&gt;</span>
+<span class="w">    </span><span class="c1">-- a : α</span>
+<span class="w">    </span><span class="c1">-- as : List α</span>
+<span class="w">    </span><span class="c1">-- IH : ∀ (ys : List α), reverseAux as ys = reverse2 as ++ ys</span>
+<span class="w">    </span><span class="c1">-- ys : List α</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux (a :: as) ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverseAux_cons</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverseAux as (a :: ys) = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[(</span><span class="n">IH</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">ys</span><span class="o">))]</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverse2 as ++ a :: ys = reverse2 (a :: as) ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverse2_cons</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverse2 as ++ a :: ys = (reverse2 as ++ [a]) ++ ys</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">append_assoc</span><span class="o">]</span>
+<span class="w">    </span><span class="c1">-- ⊢ reverse2 as ++ a :: ys = reverse2 as ++ ([a] ++ ys)</span>
+<span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">singleton_append</span><span class="o">]</span>
+
+<span class="c1">-- Demostración del lema principal</span>
+<span class="c1">-- ===============================</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">:=</span>
+<span class="k">calc</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span>
+<span class="w">     </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">[]</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">   </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">reverse2_equiv</span><span class="o">]</span>
+<span class="w">   </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w">       </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">append_nil</span><span class="o">]</span>
+
+<span class="c1">-- Lemas usados</span>
+<span class="c1">-- ============</span>
+
+<span class="c1">-- variable (ys zs : List α)</span>
+<span class="c1">-- #check (append_assoc xs ys zs : (xs ++ ys) ++ zs = xs ++ (ys ++ zs))</span>
+<span class="c1">-- #check (append_nil xs : xs ++ [] = xs)</span>
+<span class="c1">-- #check (nil_append xs : [] ++ xs = xs)</span>
+<span class="c1">-- #check (reverse xs = reverseAux xs [])</span>
+<span class="c1">-- #check (reverseAux_cons : reverseAux (x::xs) ys = reverseAux xs (x::ys))</span>
+<span class="c1">-- #check (reverseAux_nil : reverseAux [] ys = ys)</span>
+<span class="c1">-- #check (singleton_append : [x] ++ ys = x :: ys)</span>
+</pre></div>
+
+<p>Es posible consultar, modificar y ejecutar el código de estas demostraciones de forma interactiva en <a href="https://live.lean-lang.org/#url=https://raw.githubusercontent.com/jaalonso/Calculemus2/main/src/Equivalence_of_reverse_definitions.lean&amp;project=mathlib-v4.37.0">Lean 4 Web</a>.</p>
+<h2>3. Demostraciones con Isabelle/HOL</h2>
+<div class="code"><pre class="code literal-block"><span class="k">theory</span><span class="w"> </span><span class="n">Pruebas_de_equivalencia_de_definiciones_de_inversa</span>
+<span class="kp">imports</span><span class="w"> </span><span class="n">Main</span>
+<span class="k">begin</span>
+
+<span class="c">(* Definición alternativa *)</span>
+<span class="c">(* ====================== *)</span>
+
+<span class="k">fun</span><span class="w"> </span><span class="n">reverse_aux</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list ⇒ 'a list ⇒ 'a list"</span><span class="w"> </span><span class="kp">where</span>
+<span class="w">  </span><span class="s">"reverse_aux [] ys     = ys"</span>
+<span class="o">|</span><span class="w"> </span><span class="s">"reverse_aux (x#xs) ys = reverse_aux xs (x#ys)"</span>
+
+<span class="k">fun</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list ⇒ 'a list"</span><span class="w"> </span><span class="kp">where</span>
+<span class="w">  </span><span class="s">"reverse xs = reverse_aux xs []"</span>
+
+<span class="c">(* Lema auxiliar: reverse_aux xs ys = (rev xs) @ ys *)</span>
+<span class="c">(* ================================================ *)</span>
+
+<span class="c">(* 1ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse_aux [] ys = ys"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">reverse_aux.simps</span><span class="o">(</span><span class="n">1</span><span class="o">))</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = [] @ ys"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">append.simps</span><span class="o">(</span><span class="n">1</span><span class="o">))</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev [] @ ys"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">rev.simps</span><span class="o">(</span><span class="n">1</span><span class="o">))</span>
+<span class="w">  </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux [] ys = rev [] @ ys"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="n">this</span>
+<span class="k">next</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="n n-Type">'a</span><span class="w"> </span><span class="kp">and</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">assume</span><span class="w"> </span><span class="n">IH</span><span class="o">:</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux xs ys = rev xs@ys"</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux (a#xs) ys = rev (a#xs)@ys"</span>
+<span class="w">  </span><span class="k">proof</span><span class="w"> </span><span class="o">-</span>
+<span class="w">    </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = reverse_aux xs (a#ys)"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">reverse_aux.simps</span><span class="o">(</span><span class="n">2</span><span class="o">))</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs@(a#ys)"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">IH</span><span class="o">)</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs @ ([a] @ ys)"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">append.simps</span><span class="o">)</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = (rev xs @ [a]) @ ys"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">append_assoc</span><span class="o">)</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev (a # xs) @ ys"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="o">:</span><span class="w"> </span><span class="n">rev.simps</span><span class="o">(</span><span class="n">2</span><span class="o">))</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = rev (a#xs)@ys"</span>
+<span class="w">      </span><span class="k">by</span><span class="w"> </span><span class="n">this</span>
+<span class="w">  </span><span class="k">qed</span>
+<span class="k">qed</span>
+
+<span class="c">(* 2ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse_aux [] ys = ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = [] @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev [] @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux [] ys = rev [] @ ys"</span><span class="w"> </span><span class="ow">.</span>
+<span class="k">next</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="n n-Type">'a</span><span class="w"> </span><span class="kp">and</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">assume</span><span class="w"> </span><span class="n">IH</span><span class="o">:</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux xs ys = rev xs@ys"</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux (a#xs) ys = rev (a#xs)@ys"</span>
+<span class="w">  </span><span class="k">proof</span><span class="w"> </span><span class="o">-</span>
+<span class="w">    </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = reverse_aux xs (a#ys)"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs@(a#ys)"</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs @ ([a] @ ys)"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = (rev xs @ [a]) @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev (a # xs) @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = rev (a#xs)@ys"</span><span class="w"> </span><span class="ow">.</span>
+<span class="w">  </span><span class="k">qed</span>
+<span class="k">qed</span>
+
+<span class="c">(* 3ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux [] ys = rev [] @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="k">next</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="n n-Type">'a</span><span class="w"> </span><span class="kp">and</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">assume</span><span class="w"> </span><span class="n">IH</span><span class="o">:</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux xs ys = rev xs@ys"</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux (a#xs) ys = rev (a#xs)@ys"</span>
+<span class="w">  </span><span class="k">proof</span><span class="w"> </span><span class="o">-</span>
+<span class="w">    </span><span class="k">fix</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = rev xs@(a#ys)"</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="n">IH</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev (a # xs) @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse_aux (a#xs) ys = rev (a#xs)@ys"</span><span class="w"> </span><span class="ow">.</span>
+<span class="w">  </span><span class="k">qed</span>
+<span class="k">qed</span>
+
+<span class="c">(* 4ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
+<span class="w">  </span><span class="k">show</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux [] ys = rev [] @ ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="k">next</span>
+<span class="w">  </span><span class="k">fix</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">::</span><span class="n n-Type">'a</span><span class="w"> </span><span class="kp">and</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"'a list"</span>
+<span class="w">  </span><span class="k">assume</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux xs ys = rev xs@ys"</span>
+<span class="w">  </span><span class="k">then</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"⋀ys. reverse_aux (a#xs) ys = rev (a#xs)@ys"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="k">qed</span>
+
+<span class="c">(* 5ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="n">Nil</span>
+<span class="w">  </span><span class="k">then</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="o">?</span><span class="k">case</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="k">next</span>
+<span class="w">  </span><span class="k">case</span><span class="w"> </span><span class="o">(</span><span class="n">Cons</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span>
+<span class="w">  </span><span class="k">then</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="o">?</span><span class="k">case</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="k">qed</span>
+
+<span class="c">(* 6ª demostración del lema auxiliar *)</span>
+<span class="kn">lemma</span><span class="w"> </span><span class="n">reverse_equiv</span><span class="o">:</span>
+<span class="w">  </span><span class="s">"reverse_aux xs ys = (rev xs) @ ys"</span>
+<span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">induct</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="n">arbitrary</span><span class="o">:</span><span class="w"> </span><span class="n">ys</span><span class="o">)</span><span class="w"> </span><span class="n">simp_all</span>
+
+<span class="c">(* Demostraciones del lema principal *)</span>
+<span class="c">(* ================================= *)</span>
+
+<span class="c">(* 1ª demostración *)</span>
+<span class="kn">lemma</span><span class="w"> </span><span class="s">"reverse xs = rev xs"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">-</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse xs = reverse_aux xs []"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">rule</span><span class="w"> </span><span class="n">reverse.simps</span><span class="o">)</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = (rev xs) @ []"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">rule</span><span class="w"> </span><span class="n">reverse_equiv</span><span class="o">)</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">rule</span><span class="w"> </span><span class="n">append.right_neutral</span><span class="o">)</span>
+<span class="w">  </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse xs = rev xs"</span>
+<span class="w">    </span><span class="k">by</span><span class="w"> </span><span class="n">this</span>
+<span class="k">qed</span>
+
+<span class="c">(* 2ª demostración *)</span>
+<span class="kn">lemma</span><span class="w"> </span><span class="s">"reverse xs = rev xs"</span>
+<span class="k">proof</span><span class="w"> </span><span class="o">-</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="s">"reverse xs = reverse_aux xs []"</span><span class="w">  </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = (rev xs) @ []"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">rule</span><span class="w"> </span><span class="n">reverse_equiv</span><span class="o">)</span>
+<span class="w">  </span><span class="k">also</span><span class="w"> </span><span class="k">have</span><span class="w"> </span><span class="s">"… = rev xs"</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">simp</span>
+<span class="w">  </span><span class="k">finally</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="s">"reverse xs = rev xs"</span><span class="w"> </span><span class="ow">.</span>
+<span class="k">qed</span>
+
+<span class="c">(* 3ª demostración *)</span>
+<span class="kn">lemma</span><span class="w"> </span><span class="s">"reverse xs = rev xs"</span>
+<span class="k">by</span><span class="w"> </span><span class="o">(</span><span class="n">simp</span><span class="w"> </span><span class="n">add</span><span class="o">:</span><span class="w"> </span><span class="n">reverse_equiv</span><span class="o">)</span>
+
+<span class="k">end</span>
+</pre></div>
+
+<p><strong>Nota:</strong> El código de las demostraciones anteriores se puede encontrar en el <a href="https://github.com/jaalonso/Calculemus2">repositorio Calculemus</a> de GitHub.</p>
+    </div>
+    <aside class="postpromonav"><nav><ul class="pager hidden-print">
+<li class="previous">
+                <a href="../14-proofs_of_take_n_xs_%2B%2B_drop_n_xs_eq_xs/" rel="prev" title="Pruebas de take n xs ++ drop n xs = xs">Publicación anterior</a>
+            </li>
+            <li class="next">
+                <a href="../../09/05-suma_de_los_primeros_n_numeros_naturales/" rel="next" title='Pruebas de "0+1+2+3+···+n=n(n + 1)/2"'>Siguiente publicación</a>
+            </li>
+        </ul></nav></aside><section class="comments hidden-print"><h2>Comentarios</h2>
+        <script src="https://giscus.app/client.js" data-repo="jaalonso/jaalonso.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnk0MTY5MDMwMg==" data-category="Comentarios" data-category-id="DIC_kwDOAnwkvs4DJKAw" data-mapping="pathname" data-strict="0" data-reactions-enabled="0" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="es" data-loading="lazy" crossorigin="anonymous" async>
+</script></section><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML" integrity="sha384-3lJUsx1TJHt7BA4udB5KPnDrlkO8T6J6v/op7ui0BbCjvZ9WqV4Xm6DTP6kQ/iBH" crossorigin="anonymous"></script><script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+    tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+    },
+    displayAlign: 'center', // Change this to 'left' if you want left-aligned equations.
+    "HTML-CSS": {
+        styles: {'.MathJax_Display': {"margin": 0}}
+    }
+});
+</script></article></main><footer id="footer"><p>Por <a href="https://jaalonso.github.io/">José A. Alonso</a>, creado con <a href="https://getnikola.com" rel="nofollow">Nikola</a> <br> Esta obra está bajo una licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.es">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional</a> <br><a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<img alt="Creative Commons License BY-NC-SA" style="border-width:0; margin-bottom:12px;" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"></a></p>
+            
+        </footer>
+</div>
+        
+
+    
+    
+</body>
+</html>

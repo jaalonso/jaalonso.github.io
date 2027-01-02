@@ -285,6 +285,67 @@ es
 <p class="more"><a href="posts/2024/09/05-suma_de_los_primeros_n_numeros_naturales/">Leer más…</a></p>
 </div>
                 </div>
+            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/08/19-equivalence_of_reverse_definitions/" class="u-url">Equivalencia de las definiciones de reverse</a></h1>
+                <div class="metadata">
+                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
+                        José A. Alonso
+                    </span></p>
+            <p class="dateline">
+            <a href="posts/2024/08/19-equivalence_of_reverse_definitions/" rel="bookmark">
+            <time class="published dt-published" datetime="2024-08-19T06:00:00+02:00" itemprop="datePublished" title="19-08-2024">19-08-2024</time></a>
+            </p>
+                        <p class="commentline">
+		    </p>
+<p><span class="text-dark">Estructuras discretas/Listas</span></p>
+                </div>
+            </header><div class="p-summary entry-summary">
+                    <div>
+<p>En Lean4, la función</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverse</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+</pre></div>
+
+<p>está definida de modo que (reverse xs) es la lista obtenida al invertir el orden de los elementos de xs, de modo que el primer elemento pasa a ser el último, el segundo pasa a ser el penúltimo, y así sucesivamente, lo que da como resultado una nueva lista con los mismos elementos pero en orden inverso. Por ejemplo,</p>
+<div class="code"><pre class="code literal-block">reverse  [3,2,5,1] = [1,5,2,3]
+</pre></div>
+
+<p>Su definición es</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">[],</span><span class="w">    </span><span class="n">ys</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="n">x</span><span class="o">::</span><span class="n">xs</span><span class="o">,</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">ys</span><span class="o">)</span>
+
+<span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">      </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">[]</span>
+</pre></div>
+
+<p>Los siguientes lemas caracterizan su comportamiento:</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverseAux_nil</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">[]</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">ys</span>
+<span class="w">    </span><span class="n">reverseAux_cons</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="n">ys</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverseAux</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="o">::</span><span class="n">ys</span><span class="o">)</span>
+</pre></div>
+
+<p>Una definición alternativa es</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="kd">def</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">[]</span><span class="w">        </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">[]</span>
+<span class="w">      </span><span class="bp">|</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="n">xs</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">++</span><span class="w"> </span><span class="o">[</span><span class="n">x</span><span class="o">]</span>
+</pre></div>
+
+<p>Demostrar que las dos definiciones son equivalentes; es decir,</p>
+<div class="code"><pre class="code literal-block"><span class="w">    </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span>
+</pre></div>
+
+<p>Para ello, completar la siguiente teoría de Lean4:</p>
+<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.List.Basic</span>
+<span class="kn">open</span><span class="w"> </span><span class="n">List</span>
+
+<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span>
+<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+
+<span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">reverse2</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="o">:=</span>
+<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
+</pre></div>
+
+<p class="more"><a href="posts/2024/08/19-equivalence_of_reverse_definitions/">Leer más…</a></p>
+</div>
+                </div>
             </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/08/14-proofs_of_take_n_xs_%2B%2B_drop_n_xs_eq_xs/" class="u-url">Pruebas de take n xs ++ drop n xs = xs</a></h1>
                 <div class="metadata">
                     <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
@@ -641,56 +702,6 @@ cons_append : (x :: xs) ++ y = x :: (xs ++ ys)
 </pre></div>
 
 <p class="more"><a href="posts/2024/07/29-pruebas_de_length_repeat_x_n_ig_n/">Leer más…</a></p>
-</div>
-                </div>
-            </article><article class="h-entry post-text" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title"><a href="posts/2024/07/27-limite_de_sucesiones_no_decrecientes/" class="u-url">Si u es una sucesión no decreciente y su límite es a, entonces u(n) ≤ a para todo n</a></h1>
-                <div class="metadata">
-                    <p class="byline author vcard"><span class="byline-name fn" itemprop="author">
-                        José A. Alonso
-                    </span></p>
-            <p class="dateline">
-            <a href="posts/2024/07/27-limite_de_sucesiones_no_decrecientes/" rel="bookmark">
-            <time class="published dt-published" datetime="2024-07-27T06:00:00+02:00" itemprop="datePublished" title="27-07-2024">27-07-2024</time></a>
-            </p>
-                        <p class="commentline">
-		    </p>
-<p><span class="text-dark">Análisis/Límites</span></p>
-                </div>
-            </header><div class="p-summary entry-summary">
-                    <div>
-<p>En Lean4, una sucesión \(u_0, u_1, u_2, ...\) se puede representar mediante una función \(u : ℕ → ℝ\) de forma que \(u(n)\) es \(u_n\).</p>
-<p>En Lean4, se define que \(a\) es el límite de la sucesión \(u\), por</p>
-<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="kd">def</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">     </span><span class="bp">∀</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≥</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">|</span><span class="n">u</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">ε</span>
-</pre></div>
-
-<p>y que la sucesión \(u\) es no decreciente por</p>
-<div class="code"><pre class="code literal-block"><span class="w">   </span><span class="kd">def</span><span class="w"> </span><span class="n">no_decreciente</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">     </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">m</span>
-</pre></div>
-
-<p>Demostrar con Lean4 que si \(u\) es una sucesión no decreciente y su límite es \(a\), entonces \(u(n) ≤ a\) para todo \(n\).</p>
-<p>Para ello, completar la siguiente teoría de Lean4:</p>
-<div class="code"><pre class="code literal-block"><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.Real.Basic</span>
-<span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic</span>
-
-<span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">}</span>
-<span class="kd">variable</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span>
-
-<span class="kd">def</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">  </span><span class="bp">∀</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≥</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="bp">|</span><span class="n">u</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">ε</span>
-
-<span class="kd">def</span><span class="w"> </span><span class="n">no_decreciente</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
-<span class="w">  </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">m</span>
-
-<span class="kd">example</span>
-<span class="w">  </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">a</span><span class="o">)</span>
-<span class="w">  </span><span class="o">(</span><span class="n">h'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">no_decreciente</span><span class="w"> </span><span class="n">u</span><span class="o">)</span>
-<span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
-<span class="kd">by</span><span class="w"> </span><span class="gr">sorry</span>
-</pre></div>
-
-<p class="more"><a href="posts/2024/07/27-limite_de_sucesiones_no_decrecientes/">Leer más…</a></p>
 </div>
                 </div>
             </article>
